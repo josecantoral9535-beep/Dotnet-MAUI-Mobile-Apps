@@ -1,0 +1,119 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AutoLogPro.Views.MantenimientoPage"
+    Title="Mantenimiento"
+    BackgroundColor="#F3F4F6">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="15">
+
+            <Image
+    Source="aceite.png"
+    HeightRequest="120"
+    HorizontalOptions="Center"/>
+
+            <Label
+    Text="Controla los servicios de tu vehículo"
+    FontSize="18"
+    TextColor="#4B5563"
+    HorizontalOptions="Center"/>
+
+            <Label
+                Text="🔧 Mantenimientos"
+                FontSize="34"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                BackgroundColor="BlueViolet"/>
+
+            <Entry
+                x:Name="servicioEntry"
+                Placeholder="Servicio"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Entry
+                x:Name="costoEntry"
+                Placeholder="Costo"
+                Keyboard="Numeric"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Entry
+                x:Name="notasEntry"
+                Placeholder="Notas"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Button
+                Text="Guardar mantenimiento"
+                BackgroundColor="#2563EB"
+                TextColor="AliceBlue"
+                CornerRadius="15"
+                Clicked="GuardarMantenimiento"/>
+
+            <CollectionView x:Name="mantenimientoList">
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Frame
+                            Margin="8"
+                            Padding="15"
+                            CornerRadius="20"
+                            BackgroundColor="White">
+
+                            <VerticalStackLayout>
+
+                                <Label
+                                    Text="{Binding Servicio}"
+                                    FontSize="22"
+                                    FontAttributes="Bold"
+                                    BackgroundColor="AliceBlue"
+                                    TextColor="#111827"/>
+
+                                <Label
+                                    Text="{Binding Costo}"
+                                    BackgroundColor="AliceBlue"
+                                    TextColor="#4B5563"/>
+
+                                <Label
+                                    Text="{Binding Notas}"
+                                    BackgroundColor="AliceBlue"
+                                    TextColor="#4B5563"/>
+
+                                <Button
+    Text="Eliminar"
+    BackgroundColor="#DC2626"
+    TextColor="Black"
+    CornerRadius="12"
+    Clicked="EliminarMantenimiento"
+    CommandParameter="{Binding .}"/>
+
+                                <Button
+    Text="Editar"
+    BackgroundColor="#F59E0B"
+    TextColor="White"
+    CornerRadius="12"
+    Clicked="EditarMantenimiento"
+    CommandParameter="{Binding .}"/>
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

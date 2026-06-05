@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AutoLogPro.Views.VehiculosPage"
+    Title="Vehículos"
+    BackgroundColor="#F3F4F6">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Image
+                Source="logo.png"
+                HeightRequest="140"
+                HorizontalOptions="Center"/>
+
+            <Label
+    Text="🚗 AutoLog Pro"
+    FontSize="34"
+    FontAttributes="Bold"
+    TextColor="#111827"
+    HorizontalOptions="Center"/>
+
+            <Label
+    Text="Gestión inteligente de mantenimiento vehicular"
+    FontSize="16"
+    TextColor="#6B7280"
+    HorizontalOptions="Center"/>
+
+            <SearchBar
+                Placeholder="Buscar vehículo"
+                TextChanged="BuscarVehiculo"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Entry
+                x:Name="marcaEntry"
+                Placeholder="Marca"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Entry
+                x:Name="modeloEntry"
+                Placeholder="Modelo"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Entry
+                x:Name="anioEntry"
+                Placeholder="Año"
+                Keyboard="Numeric"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Entry
+                x:Name="placasEntry"
+                Placeholder="Placas"
+                BackgroundColor="AliceBlue"
+                TextColor="Black"/>
+
+            <Button
+                Text="Guardar Vehículo"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                CornerRadius="12"
+                Clicked="GuardarVehiculo"/>
+
+            <CollectionView x:Name="vehiculosList">
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Frame
+                            Margin="0,10"
+                            Padding="15"
+                            CornerRadius="15"
+                            BackgroundColor="White">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Image
+                                    Source="{Binding Imagen}"
+                                    HeightRequest="100"
+                                    HorizontalOptions="Center"/>
+
+                                <Label
+                                    Text="{Binding Marca}"
+                                    FontSize="22"
+                                    FontAttributes="Bold"
+                                    TextColor="#111827"/>
+
+                                <Label
+                                    Text="{Binding Modelo}"
+                                    TextColor="#4B5563"/>
+
+                                <Label
+                                    Text="{Binding Año}"
+                                    TextColor="#4B5563"/>
+
+                                <Label
+                                    Text="{Binding Placas}"
+                                    TextColor="#4B5563"/>
+
+                                <Button
+                                    Text="Subir Foto"
+                                    BackgroundColor="#059669"
+                                    TextColor="White"
+                                    CornerRadius="12"
+                                    Clicked="SubirFoto"
+                                    CommandParameter="{Binding .}"/>
+
+                                <Button
+    Text="Mantenimientos"
+    BackgroundColor="#2563EB"
+    TextColor="White"
+    CornerRadius="12"
+    Clicked="AbrirMantenimientos"
+    CommandParameter="{Binding .}"/>
+
+                                <Button
+    Text="Editar"
+    BackgroundColor="#F59E0B"
+    TextColor="White"
+    CornerRadius="12"
+    Clicked="EditarVehiculo"
+    CommandParameter="{Binding .}"/>
+                                
+                                
+
+                                <Button
+                                    Text="Eliminar"
+                                    BackgroundColor="#DC2626"
+                                    TextColor="White"
+                                    CornerRadius="12"
+                                    Clicked="EliminarVehiculo"
+                                    CommandParameter="{Binding .}"/>
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
