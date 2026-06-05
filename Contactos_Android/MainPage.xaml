@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Contactos_Android.MainPage">
+
+    <ScrollView>
+        <StackLayout Padding="15" Spacing="10">
+            <Label Text="GESTIÓN DE CONTACTOS" FontSize="24" HorizontalOptions="Center" FontAttributes="Bold" />
+
+            <Entry x:Name="NameEntry" Placeholder="Nombre" />
+            <Entry x:Name="PhoneEntry" Placeholder="Teléfono" Keyboard="Telephone" />
+            <Entry x:Name="EmailEntry" Placeholder="Correo Electrónico" Keyboard="Email" />
+            <Entry x:Name="AddressEntry" Placeholder="Dirección" />
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button Text="Guardar" Clicked="OnAddorUpdateContactClicked" BackgroundColor="Green" />
+                <Button x:Name="DeleteButton" Text="Eliminar" Clicked="OnDeleteContactClicked" IsEnabled="False" BackgroundColor="Red" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button Text="Ordenar A-Z" Clicked="OnSortContactClicked" BackgroundColor="Blue" />
+                <Button Text="Exportar TXT" Clicked="OnExportContactClicked" BackgroundColor="Gray" />
+            </HorizontalStackLayout>
+
+            <ListView x:Name="ContactListView" HasUnevenRows="True" Margin="0,15,0,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10">
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="18" />
+                                <Label Text="{Binding Telefono}" TextColor="Gray" />
+                                <Label Text="{Binding Correo}" TextColor="DodgerBlue" />
+                                <Label Text="{Binding Direccion}" FontAttributes="Italic" TextColor="DimGray" />
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
